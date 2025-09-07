@@ -1,0 +1,44 @@
+import { NavLink } from "react-router-dom";
+
+interface SidebarItem {
+  label: string;
+  route: string;
+}
+
+const items: SidebarItem[] = [
+  { label: "Inicio", route: "/" },
+  { label: "Three.js Demo", route: "/three" },
+  { label: "Responsive Layouts", route: "/layouts" },
+  { label: "Text-to-Speech", route: "/tts" },
+  { label: "Figuras Geométricas", route: "/three_2" },
+
+  // === Nuevos items de la actividad ===
+  { label: "Tablas de Multiplicar", route: "/tablasmul" },
+  { label: "Conversor de Unidades", route: "/conversorunid" },
+  { label: "Validador de Contraseñas", route: "/validcontrasena" },
+  { label: "Contador de Clics con Almacenamiento", route: "/contadorclics" },
+  { label: "Lista de Tareas", route: "/listareas" },
+];
+
+export default function Sidebar() {
+  return (
+    // Si quieres verlo siempre, cambia "hidden md:block" por "block"
+    <aside className="block md:w-[240px] w-full md:max-w-[240px] border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <div className="p-3 space-y-1">
+        {items.map(({ label, route }) => (
+          <NavLink
+            key={route}
+            to={route}
+            className={({ isActive }) =>
+              `w-full text-left flex items-center justify-between rounded-lg px-3 py-2 text-slate-700 dark:text-slate-300 
+               hover:bg-slate-50 dark:hover:bg-slate-800 
+               ${isActive ? "bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300" : ""}`
+            }
+          >
+            {label}
+          </NavLink>
+        ))}
+      </div>
+    </aside>
+  );
+}
